@@ -2,9 +2,11 @@ class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
         int n = nums.size();
-        vector<long long>store;
+        
+        long long mindiff  = INT_MAX;
         long long totalsum = 0;
         long long prefixsum = 0;
+        int idx;
         for(int i = 0; i<n; i++){
             totalsum += nums[i];
         }
@@ -23,12 +25,16 @@ public:
                 
             }
             long long a = abs(avg1-avg2);
-            store.push_back(a);
+            if(a < mindiff) {
+                mindiff = a;
+                idx = i;
+            }
+
+            
             
             
 
         }
-        int idx = min_element(store.begin(), store.end()) - store.begin();
         return idx;
         
         
